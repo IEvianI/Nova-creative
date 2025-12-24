@@ -14,19 +14,26 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   // Smooth scrolling (Lenis)
   useEffect(() => {
-    const lenis = new Lenis({
-      smooth: true,
-      lerp: 0.1,
-      wheelMultiplier: 1.2,
-    });
+  const lenis = new Lenis({
+    lerp: 0.1,
+    wheelMultiplier: 1.2,
+  });
 
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
+  let rafId = 0;
+  const raf = (time: number) => {
+    lenis.raf(time);
+    rafId = requestAnimationFrame(raf);
+  };
 
-    requestAnimationFrame(raf);
-  }, []);
+  rafId = requestAnimationFrame(raf);
+
+  return () => {
+    cancelAnimationFrame(rafId);
+    // selon la version, destroy peut exister ou non
+    lenis.destroy?.();
+  };
+}, []);
+
 
   return (
     <html lang="fr">
