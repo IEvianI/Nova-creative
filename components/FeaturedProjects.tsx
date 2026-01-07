@@ -75,7 +75,7 @@ export default function FeaturedProjects() {
   }, []);
 
   return (
-    <section className="px-20 py-10">
+    <section className="px-10 py-10">
       <h2 className="text-4xl font-semibold mb-16">Projets Récents</h2>
 
       <div
